@@ -4,13 +4,17 @@ namespace CetContact;
 
 public partial class MainPage : ContentPage
 {
-    
+    private readonly ContactViewModel _viewModel;
 
     public MainPage(ContactViewModel viewModel)
     {
         InitializeComponent();
-        BindingContext = viewModel;
+        BindingContext = _viewModel = viewModel;
     }
 
-    
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+        await _viewModel.LoadCommand.ExecuteAsync(null);
+    }
 }

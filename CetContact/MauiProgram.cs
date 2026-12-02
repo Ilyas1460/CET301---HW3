@@ -1,4 +1,5 @@
 ﻿using CetContact.Data;
+using CetContact.Services;
 using CetContact.ViewModels;
 using Microsoft.Extensions.Logging;
 
@@ -18,7 +19,8 @@ public static class MauiProgram
             });
 
         
-        builder.Services.AddSingleton<CetContactDatabase>();
+        builder.Services.AddSingleton<IContactRepository, CetContactDatabase>();
+        builder.Services.AddSingleton<IAlertService, AlertService>();
         builder.Services.AddTransient<ContactViewModel>();
         builder.Services.AddTransient<MainPage>();
 #if DEBUG
