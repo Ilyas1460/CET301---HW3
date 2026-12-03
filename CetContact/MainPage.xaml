@@ -45,13 +45,20 @@
                    Placeholder="Search by name, phone or email"
                    Text="{Binding SearchText}" />
 
-        <Grid Grid.Row="2" ColumnDefinitions="Auto,*" ColumnSpacing="10">
-            <ActivityIndicator IsRunning="{Binding IsBusy}"
-                               IsVisible="{Binding IsBusy}"
-                               HeightRequest="18"
-                               WidthRequest="18" />
-            <Label Grid.Column="1" Text="{Binding StatusMessage}" TextColor="Gray" />
-        </Grid>
+        <VerticalStackLayout Grid.Row="2" Spacing="4">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                <ActivityIndicator IsRunning="{Binding IsBusy}"
+                                   IsVisible="{Binding IsBusy}"
+                                   HeightRequest="18"
+                                   WidthRequest="18" />
+                <Label Grid.Column="1" Text="{Binding StatusMessage}" TextColor="Gray" />
+            </Grid>
+            <Label Text="{Binding ErrorMessage}" TextColor="IndianRed" IsVisible="{Binding HasError}" />
+            <Button Text="Try again"
+                    Command="{Binding LoadCommand}"
+                    IsVisible="{Binding HasError}"
+                    HorizontalOptions="Start" />
+        </VerticalStackLayout>
 
         <CollectionView Grid.Row="3"
                         ItemsSource="{Binding Contacts}"

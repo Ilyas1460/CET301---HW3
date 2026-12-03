@@ -1,4 +1,5 @@
-﻿using CetContact.ViewModels;
+﻿using System.Diagnostics;
+using CetContact.ViewModels;
 
 namespace CetContact;
 
@@ -14,7 +15,14 @@ public partial class MainPage : ContentPage
 
     protected override async void OnAppearing()
     {
-        base.OnAppearing();
-        await _viewModel.LoadCommand.ExecuteAsync(null);
+        try
+        {
+            base.OnAppearing();
+            await _viewModel.LoadCommand.ExecuteAsync(null);
+        }
+        catch (Exception ex)
+        {
+            Debug.WriteLine(ex);
+        }
     }
 }
